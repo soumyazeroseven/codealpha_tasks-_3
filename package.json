@@ -1,0 +1,12 @@
+{
+  "name": "teamflow-project-management",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A collaborative project board for teams",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

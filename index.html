@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8fc">
+    <meta name="description" content="A calm, collaborative home for your team's best work.">
+    <title>Teamflow — Projects, in sync</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main id="auth-screen" class="auth-screen">
+      <section class="auth-card">
+        <a class="brand auth-brand" href="/" aria-label="Teamflow home"><span class="brand-mark">t</span><span>teamflow</span></a>
+        <div class="auth-copy">
+          <span class="eyebrow">YOUR TEAM, IN SYNC</span>
+          <h1 id="auth-title">Good work<br>starts together.</h1>
+          <p>One clear place for the work that moves you forward.</p>
+        </div>
+        <form id="auth-form">
+          <label id="name-field" class="form-field hidden">Your name<input id="auth-name" name="name" autocomplete="name" placeholder="Alex Morgan"></label>
+          <label class="form-field">Email address<input id="auth-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></label>
+          <label class="form-field">Password<input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" minlength="8" required></label>
+          <p id="auth-error" class="form-error" role="alert"></p>
+          <button id="auth-submit" class="button button-primary auth-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="auth-switch"><span id="auth-switch-copy">New to Teamflow?</span> <button id="auth-switch" type="button">Create an account</button></div>
+        <div class="auth-divider"><span>OR</span></div>
+        <button id="demo-login" class="button button-secondary demo-button" type="button"><span class="sparkle">✳</span> Explore the demo workspace</button>
+        <div class="auth-note"><span class="live-dot"></span> A quieter space for ambitious teams</div>
+      </section>
+      <aside class="auth-art" aria-hidden="true">
+        <div class="art-glow"></div><div class="art-grid"></div>
+        <div class="art-note note-top"><span class="note-avatar">M</span><span><b>Thoughtful work,<br>moving forward.</b><small>One team. One rhythm.</small></span><span class="note-spark">✳</span></div>
+        <div class="art-board">
+          <div class="art-board-top"><span class="tiny-brand"><i></i> your next big thing</span><span class="art-avatars"><i>A</i><i>J</i><i>S</i><b>+2</b></span></div>
+          <div class="art-board-title">Good things take a team<span>♡</span></div>
+          <div class="art-progress"><i></i></div><div class="art-caption">PROJECT MOMENTUM <b>72%</b></div>
+          <div class="art-task"><i class="check checked">✓</i><span>Find our direction</span><em>DONE</em></div>
+          <div class="art-task"><i class="check">·</i><span>Make it feel like us</span><b class="task-person">J</b></div>
+          <div class="art-task"><i class="check">·</i><span>Ship something lovely</span><b class="task-person peach">A</b></div>
+        </div>
+        <div class="art-footer"><div class="footer-line"></div><span>Make space for your best work.</span><span class="footer-spark">✳</span></div>
+      </aside>
+    </main>
+
+    <div id="app-shell" class="app-shell hidden">
+      <aside class="sidebar">
+        <a class="brand sidebar-brand" href="#"><span class="brand-mark">t</span><span>teamflow</span></a>
+        <button id="workspace-button" class="workspace-switch"><span class="workspace-icon">W</span><span><b>Workspace</b><small>Free plan</small></span><span class="chevron">⌄</span></button>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link" data-view="overview"><span class="nav-icon">◫</span> Overview</button>
+          <button class="nav-link active" data-view="board"><span class="nav-icon">▦</span> My projects <span id="project-count" class="nav-count">1</span></button>
+          <button class="nav-link" data-view="inbox"><span class="nav-icon">♧</span> Inbox <span class="inbox-indicator"></span></button>
+        </nav>
+        <div class="sidebar-section"><div class="section-label">YOUR PROJECTS<button id="new-project-shortcut" class="icon-button small-icon" aria-label="Add project">＋</button></div><div id="project-list" class="project-list"></div></div>
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-tip"><span class="tip-icon">✳</span><b>Small steps,<br>big momentum.</b><p>Great things happen when everyone knows what’s next.</p><span class="tip-decoration">↗</span></div>
+        <button class="nav-link help-link" id="help-button"><span class="nav-icon">?</span> Help & resources</button>
+        <button id="profile-button" class="profile-button"><span id="profile-avatar" class="avatar avatar-purple">A</span><span><b id="profile-name">Alex Morgan</b><small id="profile-email">alex@teamflow.demo</small></span><span class="chevron">···</span></button>
+      </aside>
+
+      <section class="main-panel">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Projects</span><span class="crumb-separator">/</span><b id="breadcrumb-project">Website redesign</b></div>
+          <div class="topbar-actions"><label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search anything..." aria-label="Search tasks"><kbd>⌘ K</kbd></label><button id="notifications-button" class="top-icon" aria-label="Notifications">♧<i></i></button><span class="top-divider"></span><div id="top-avatars" class="avatar-stack"></div><button id="invite-button" class="button button-invite"><span>＋</span> Invite</button></div>
+        </header>
+        <main class="content">
+          <div class="board-heading">
+            <div class="board-title-group"><div class="project-title-line"><h1 id="board-title">Website redesign</h1><button id="project-menu" class="icon-button" aria-label="Project options">···</button></div><p id="board-description">A thoughtful refresh of our digital front door.</p></div>
+            <div class="board-actions"><button id="filter-button" class="button button-filter"><span>☷</span> Filter <span id="filter-badge" class="filter-badge hidden">1</span></button><button id="share-button" class="button button-share"><span>↗</span> Share</button><button id="new-task-button" class="button button-primary"><span>＋</span> Add task</button></div>
+          </div>
+          <div class="board-toolbar"><div class="view-tabs"><button class="view-tab active" data-board-view="board"><span>▦</span> Board</button><button class="view-tab" data-board-view="list"><span>☰</span> List</button></div><div class="board-summary"><span class="summary-pulse"></span><span id="task-summary">6 tasks</span><span class="summary-divider">·</span><span id="due-summary">2 due this week</span><button id="sort-button" class="sort-button">↕ <span>Sort: default</span></button></div></div>
+          <div id="board" class="board" aria-label="Project task board"></div>
+        </main>
+        <footer class="app-footer"><span><span class="footer-live"></span> All changes saved</span><span>Made for good work <b>✳</b></span></footer>
+      </section>
+    </div>
+    <div id="modal-root"></div>
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
